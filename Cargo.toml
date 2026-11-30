@@ -9,6 +9,8 @@ edition = "2024"
 
 [dependencies]
 clap = { version = "4.5.51", features = ["derive"] }
+inquire = { version = "0.9.5", features = ["date"] }
+chrono = "0.4.45"
 aoc_core = { path = "./aoc_core" }
 aoc_2019 = { path = "./aoc_2019" }
 aoc_2025 = { path = "./aoc_2025" }

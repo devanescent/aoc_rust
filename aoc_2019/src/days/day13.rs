@@ -1,5 +1,7 @@
 use aoc_core::AoCResult;
 use crate::shared::intcode::{InstructionResult, IntcodeProgram, RunMode};
+
+#[allow(unused_imports)]
 use std::{thread, time};
 
 aoc_core::make_day!(Day13);
@@ -196,6 +198,7 @@ impl Screen {
         }
     }
 
+    #[allow(dead_code)]
     fn print_to_console(&self) {
         println!("Score: {}", self.score);
         for line in self.drawing_area.chunks(self.width as usize) {
