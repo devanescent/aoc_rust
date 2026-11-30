@@ -9,7 +9,7 @@
              "type": "cppvsdbg",
              "request": "launch",
              "program": "${workspaceRoot}/target/debug/aoc_rust.exe",
-             "args": ["25", "1"],
+             "args": ["2026", "1", "1"],
              "stopAtEntry": false,
              "cwd": "${workspaceRoot}",
              "environment": [],

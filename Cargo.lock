@@ -89,6 +89,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc_2026"
+version = "0.1.0"
+dependencies = [
+ "aoc_core",
+ "itertools",
+ "regex",
+]
+
+[[package]]
 name = "aoc_core"
 version = "0.1.0"
 
@@ -98,6 +107,7 @@ version = "0.1.0"
 dependencies = [
  "aoc_2019",
  "aoc_2025",
+ "aoc_2026",
  "aoc_core",
  "chrono",
  "clap",

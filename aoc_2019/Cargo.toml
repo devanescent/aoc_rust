@@ -4,6 +4,6 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-itertools = "0.14.0"
-regex = "1.12.2"
-aoc_core = { path = "../aoc_core" }
+itertools.workspace = true
+regex.workspace = true
+aoc_core.workspace = true

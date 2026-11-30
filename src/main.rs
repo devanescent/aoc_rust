@@ -29,7 +29,7 @@ struct SolutionSelection
 fn validate_year(input: &str) -> Result<u16, String> {
     let err_msg = "Valid years: 2019, 2025".to_string();
     let year: u16 = input.parse().map_err(|_| &err_msg)?;
-    if year == 2019 || year == 2025 {
+    if year == 2019 || year == 2025 || year == 2026 {
          Ok(year)
     } else {
         Err(err_msg)
@@ -62,7 +62,7 @@ fn process_args() -> Result<SolutionSelection, String> {
     if let Some(year) = args.year && let Some(day) = args.day && let Some(part) = args.part {
         Ok(SolutionSelection{ year, day, part })
     } else if args.interactive {
-        let year: u16 = Select::new("Select a year", vec![2019, 2025])
+        let year: u16 = Select::new("Select a year", vec![2019, 2025, 2026])
             .prompt()
             .map_err(|_| "No year selected".to_string())?;
 
@@ -100,6 +100,7 @@ fn main() {
             let res = match selection.year {
                 2019 => aoc_2019::solve(selection.day, selection.part, &input),
                 2025 => aoc_2025::solve(selection.day, selection.part, &input),
+                2026 => aoc_2026::solve(selection.day, selection.part, &input),
                 y => unreachable!("{} is not a valid year", y)
             };
 

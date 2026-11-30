@@ -1,0 +1,9 @@
+[package]
+name = "aoc_2026"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+itertools.workspace = true
+regex.workspace = true
+aoc_core.workspace = true
