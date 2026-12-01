@@ -2,11 +2,11 @@ pub mod days;
 use aoc_core::AoCResult;
 use aoc_core::AoCDay;
 
-// use crate::days::*;
+use crate::days::*;
 
 pub fn solve(day: u8, part: u8, input: &String) -> AoCResult {
     let solver: Option<&dyn AoCDay> = match day {
-        //  1 => Some(&day01::Day01 {}),
+         1 => Some(&day01::Day01 {}),
          _ => None,
     };
 
