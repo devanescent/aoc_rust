@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use aoc_core::AoCResult;
 use itertools::Itertools;
 
@@ -20,14 +18,11 @@ enum SortOrder {
 }
 
 fn count_ids(input: &String, sort: SortOrder) -> u64 {
-    let id_counts= input
+    let id_counts = input
         .trim_end()
         .lines()
         .map(|id| id.parse::<u64>().unwrap())
-        .fold(HashMap::new(), |mut counts, id| {
-            counts.entry(id).and_modify(|e| *e += 1).or_insert(1);
-            counts
-        });
+        .counts();
 
     id_counts
         .into_iter()

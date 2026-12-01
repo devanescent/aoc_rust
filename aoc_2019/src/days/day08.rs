@@ -1,5 +1,4 @@
 use aoc_core::AoCResult;
-use std::collections::HashMap;
 use itertools::Itertools;
 
 aoc_core::make_day!(Day08);
@@ -26,12 +25,7 @@ fn check_image_corruption(input: &String, image_width: usize, image_height: usiz
     let freqs: Vec<_> = layers
         .iter()
         .cloned()
-        .map(|layer| {
-            layer.chars().fold(HashMap::new(), |mut map, c| {
-                map.entry(c).and_modify(|frq| *frq += 1).or_insert(1);
-                map
-            })
-        })
+        .map(|layer| layer.chars().counts())
         .collect();
 
     // Find layer with maximum number of 0:
@@ -45,7 +39,7 @@ fn check_image_corruption(input: &String, image_width: usize, image_height: usiz
         })
         .unwrap();
 
-    layer_max_0.get(&'1').unwrap_or(&0) * layer_max_0.get(&'2').unwrap_or(&0)
+    (layer_max_0.get(&'1').unwrap_or(&0) * layer_max_0.get(&'2').unwrap_or(&0)) as u64
 }
 
 pub fn solve_part2(input: &String) -> AoCResult {
